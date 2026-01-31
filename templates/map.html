@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Food</title>
+    <link rel="icon" href="./files/logo.png">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+    <style>
+        #map {
+            height: 400px;
+            width: 100%;
+            border: 1px solid white;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="register-body">
+
+    <nav>
+
+        <ul class="navbar">
+            <li>
+                <a href="./index.html">Home</a>
+                <a href="./index.html#fwmanage">What We Do</a>
+                <a href="./register.html">Get Involved</a>
+                <a href="./about.html">About Us</a>
+                <a href="./contact.html">Contact Us</a>
+            </li>
+        </ul>
+    </nav>
+
+    <section class="registration">
+        <div class="register-form">
+            <h1><span>Recycle</span> now</h1>
+            <p>"It's not about the scale of development, but the sustainability and care we infuse into our progress
+                towards a better future.!</p> <br>
+            <form id="myForm" onsubmit="return validateform()">
+
+                <input type="text" name="myname1" placeholder="Your Name" id="name" required>
+                <input type="email" name="myemail" placeholder="Your Email" id="" required>
+                <input type="tel" name="myphone" placeholder="Your Phone No." id="phonenum" required>
+                <input type="text" name="myadd" placeholder="Collection Address" id="" required>
+                <label for="waste_category" style="font-size: 30px; color: #007bff;">Select a Waste
+                    Category:</label><br>
+                <select id="waste_category" name="waste_category" style="font-size: 20px;"
+                    onchange="updateMap()">
+                    <option value="" disabled selected style="font-size: 15px;">Select category</option>
+                    <option value="e_waste" style="font-size: 15px;">E-Waste</option>
+                    <option value="dry_waste" style="font-size: 15px;">Dry Waste</option>
+                    <option value="wet_waste" style="font-size: 15px;">Wet Waste</option>
+                </select>
+
+                <h4>Quanity (in Kg)</h4>
+                <input type="number" name="quantity" id="">
+                <h4>Food Preparation Date and Time</h4>
+                <input type="datetime-local" name="fooddate" id="" required> <br> <br>
+                <textarea name="note" id="" cols="2" rows="3" placeholder="Special Note"></textarea>
+                <br><br>
+                <input type="checkbox" name="t&c" id="" checked required> I accept the Terms & Conditions.
+                <br>
+                <input type="submit" value="Submit" class="submitbtn">
+                <hr>
+                <h4>Nearby Recycling Places</h4>
+                <div id="map"></div>
+                <script
+                    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDp3m2oCMnB0f4soTmXs1o1quY2uauno0Y&libraries=places"
+                    async defer></script>
+                <!-- <script src="../static/map.js"></script> -->
+
+            </form>
+            <script>
+                document.getElementById("myForm").addEventListener("submit", function (event) {
+
+                    // Your form processing logic goes here
+
+                    // Display an alert message
+                    alert("Details submitted successfully!");
+                });
+            </script>
+        </div>
+    </section>
+
+    <!-- Footer -->
+
+    <section class="footer">
+        <div class="foot">
+            <div class="footer-content">
+
+                <div class="footlinks">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="./register.html">Donate</a></li>
+                        <li><a href="./about.html">About Us</a></li>
+                        <li><a href="./contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footlinks">
+                    <h4>Connect</h4>
+                    <div class="social">
+                        <a href="" target="_blank"><i class='bx bxl-facebook'></i></a>
+                        <a href="" target="_blank"><i class='bx bxl-instagram'></i></a>
+                        <a href="" target="_blank"><i class='bx bxl-twitter'></i></a>
+                        <a href="" target="_blank"><i class='bx bxl-linkedin'></i></a>
+                        <a href="" target="_blank"><i class='bx bxl-youtube'></i></a>
+                        <a href="" target="_blank"><i class='bx bxl-wordpress'></i></a>
+                        <a href="" target="_blank"><i class='bx bxl-github'></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="end">
+            <p>Tel: 1800-00-000 Email: support@Spoons Of Hope.com </p>
+        </div>
+    </section>
+
+    <!-- Javascript -->
+    <script>
+        let currentMarkers = [];
+
+        async function initMap() {
+            const { Map } = await google.maps.importLibrary("maps");
+
+            const map = new Map(document.getElementById("map"), {
+                center: { lat: 17.2428731, lng: 78.4800097 },
+                zoom: 8,
+            });
+
+            return map;  // Return the map for later use
+        }
+
+        async function updateMap() {
+            const map = await initMap();
+
+            // Remove existing markers
+            for (let marker of currentMarkers) {
+                marker.setMap(null);
+            }
+
+            const wasteCategory = document.getElementById("waste_category").value;
+
+            if (wasteCategory === "dry_waste") {
+                const recyclingCentersA = [
+                    { name: "Center A", lat: 17.2428731, lng: 78.4800097 },
+                    { name: "Center B", lat: 17.4098834, lng: 78.3542974 },
+                    { name: "Center C", lat: 17.3784116, lng: 78.4203363 },
+                ];
+
+                currentMarkers = recyclingCentersA.map(center => createMarker(center, map));
+            } else if (wasteCategory === "wet_waste") {
+                const recyclingCentersB = [
+                    { name: "Center D", lat: 17.4455819, lng: 78.3490651 },
+                    { name: "Center E", lat: 17.4733795, lng: 78.337951 },
+                ];
+
+                currentMarkers = recyclingCentersB.map(center => createMarker(center, map, 'https://static.vecteezy.com/system/resources/previews/023/652/060/original/green-map-pointer-icon-on-a-transparent-background-free-png.png', 50));
+            }
+        }
+
+        function createMarker(center, map, iconUrl, size) {
+            const marker = new google.maps.Marker({
+                position: center,
+                map: map,
+                title: center.name,
+                icon: {
+                    url: iconUrl,
+                    scaledSize: new google.maps.Size(size, size)
+                }
+            });
+
+            const infowindow = new google.maps.InfoWindow({
+                content: center.name
+            });
+
+            marker.addListener('click', function () {
+                infowindow.open(map, marker);
+            });
+
+            return marker;
+        }
+
+        document.getElementById("myForm").addEventListener("submit", function (event) {
+
+            // Your form processing logic goes here
+
+            // Display an alert message
+            alert("Details submitted successfully!");
+        });
+    </script>
+    <script>
+        function validateform() {
+            var tel = document.getElementById("phonenum").value;
+
+            if (tel.length < 10) {
+                alert("Phone number must be of at least 10 digits!");
+                return false;
+            } else if (isNaN(tel)) {
+                alert("Phone number should not include characters!");
+                return false;
+            }
+            return true;
+        }
+    </script>
+
+</body>
+
+</html>

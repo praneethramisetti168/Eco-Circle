@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Responsible Consumption</title>
+</head>
+<body>
+    <h1>Discover Products, Make Informed Choices</h1>
+
+    <div class="products">
+        {% for product in products %}
+        <div class="product-card">
+            <img src="{{ product[3] }}" alt="{{ product[1] }}"> 
+            <h2>{{ product[1] }}</h2>
+            <a href="/product/{{ product[0] }}">Learn More</a>
+            <a href="/map" class="map-button">Find Recycling Centers</a> 
+        </div>
+        {% endfor %}
+    </div>
+    <a href="/map" class="map-button">Find Recycling Centers</a>
+    
+</body>
+</html>

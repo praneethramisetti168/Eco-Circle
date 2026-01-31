@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsible Consumption and Production</title>
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      background-color: #101010;
+    }
+
+    .center-star {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .rate {
+      float: left;
+      height: 100px;
+      /* Adjust the height of the stars */
+      padding: 0 10px;
+    }
+
+    .rate:not(:checked)>input {
+      position: absolute;
+      top: -9999px;
+    }
+
+    .rate:not(:checked)>label {
+      float: right;
+      width: 1em;
+      overflow: hidden;
+      white-space: nowrap;
+      cursor: pointer;
+      font-size: 60px;
+      /* Adjust the font size for larger stars */
+      color: #ccc;
+    }
+
+    .rate:not(:checked)>label:before {
+      content: '★ ';
+      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+      /* Add shadow effect to stars */
+    }
+
+    .rate>input:checked~label {
+      color: #ffc700;
+    }
+
+    .rate:not(:checked)>label:hover,
+    .rate:not(:checked)>label:hover~label {
+      color: #deb217;
+    }
+
+    .rate>input:checked+label:hover,
+    .rate>input:checked+label:hover~label,
+    .rate>input:checked~label:hover,
+    .rate>input:checked~label:hover~label,
+    .rate>label:hover~input:checked~label {
+      color: #c59b08;
+    }
+
+    /* Modified from: https://github.com/mukulkant/Star-rating-using-pure-css */
+
+    #emoji-container {
+      margin-top: 20px;
+      font-size: 48px;
+      /* Adjust the font size for larger emojis */
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body class="rateus-body">
+  
+  <ul class="navbar" style="display: flex; justify-content: space-evenly;">
+    <li style="font-size: large;">
+        <a href="./index.html">Home</a>
+        <a href="./index.html">Objectives</a>
+        <a href="./register.html">Recycle</a>
+        <a href="./about.html">About Us</a>
+        <a href="./contact.html">Contact Us</a>
+    </li>
+</ul>
+<br><br><br>
+  <center>
+    <h1 style="color: #c59b08;">Rate Your Experience</h1>
+  </center>
+  <div class="center-star rate" style="margin-top: 30px;">
+    <input type="radio" id="star5" name="rate" value="5" />
+    <label for="star5" title="text">5 stars</label>
+    <input type="radio" id="star4" name="rate" value="4" />
+    <label for="star4" title="text">4 stars</label>
+    <input type="radio" id="star3" name="rate" value="3" />
+    <label for="star3" title="text">3 stars</label>
+    <input type="radio" id="star2" name="rate" value="2" />
+    <label for="star2" title="text">2 stars</label>
+    <input type="radio" id="star1" name="rate" value="1" />
+    <label for="star1" title="text">1 star</label>
+  </div>
+
+  <div id="emoji-container" style="margin-top: 0; padding-top: 0;"></div>
+  
+
+  <script>
+    const ratingInput = document.querySelectorAll('.rate input');
+    const emojiContainer = document.getElementById('emoji-container');
+
+    ratingInput.forEach(input => {
+      input.addEventListener('change', updateEmoji);
+    });
+
+    function updateEmoji() {
+      const ratingEmojis = {
+        '1': '😢',
+        '2': '😟',
+        '3': '😐',
+        '4': '😊',
+        '5': '😄'
+      };
+
+      const selectedRating = Array.from(ratingInput).find(input => input.checked).value;
+      const emoji = ratingEmojis[selectedRating] || '❓';
+      emojiContainer.innerHTML = `<br><br>${emoji}`;
+    }
+  </script>
+
+  
+</body>
+
+</html>

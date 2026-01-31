@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a href="/">Back Home</a>
+    <h1>{{ product.name }}</h1>
+    <img src="{{ product.image_url }}" alt="{{ product.name }}">
+
+    <p>{{ product.description }}</p>
+
+    <h2>Impact Assessment</h2>
+    <p>Environmental Impact: {{ product.environmental_impact }}</p>
+    <p>Social Impact: {{ product.social_impact }}</p>
+
+</body>
+</html>
